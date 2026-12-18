@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
-import { dirname } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { bundleMedia } from "./bundle-media.mjs";
 
 const baseId = "app0gYEl62r82qDqK";
 const tableName = "CSM용 시트";
@@ -50,3 +51,9 @@ do {
 await mkdir(dirname(outputPath), { recursive: true });
 await writeFile(outputPath, JSON.stringify({ records }), "utf8");
 console.log(`Wrote ${records.length} Airtable records.`);
+
+// Airtable attachment URLs expire within the hour, so download every image
+// next to the data file (`_site/media/`), convert JPEGs to WebP, and rewrite
+// the URLs in records.json to local `media/...` paths before deployment.
+const dataDir = resolve(dirname(outputPath));
+await bundleMedia({ dataDir, mediaDir: join(dirname(dataDir), "media") });

@@ -1,0 +1,13 @@
+{
+  "name": "flooring",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch-airtable.mjs _site/data/records.json",
+    "media": "node scripts/bundle-media.mjs",
+    "build": "npm run fetch"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

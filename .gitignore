@@ -416,3 +416,6 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Built site (Airtable images are downloaded and converted to WebP at build time)
+_site/
